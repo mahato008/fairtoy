@@ -43,13 +43,12 @@ def get_toys(
 ):
     finisher_id = current_user.finisher_id
 
-    # Retrieve toys belonging to the current Finisher
     toys = db.scalars(
         select(Toy)
         .where(Toy.finisher_id == finisher_id)
     ).all()
 
-    # Retrieve affected toy IDs
+   # A toy is affected if any known supply path leads to a flagged supplier.
     affected_toy_ids = set(
         db.scalars(
             select(BillOfMaterials.toy_id)
@@ -100,7 +99,7 @@ def get_toy_details(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    # Retrieve the toy belonging to the current Finisher
+  # Use both IDs to prevent access to another Finishers toy.
     toy = db.get(Toy, (toy_id, current_user.finisher_id))
 
     if toy is None:
@@ -113,7 +112,7 @@ def get_toy_details(
         current_user.finisher_id, db
     )
 
-    # Retrieve parts and their sources
+    # Outer joins preserve parts without manufacturing sources.
     rows = db.execute(
         select(
             BillOfMaterials,

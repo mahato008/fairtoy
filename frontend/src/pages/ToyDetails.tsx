@@ -63,7 +63,6 @@ export default function ToyDetails() {
           <div className="alert alert-danger">{error}</div>
         ) : toy ? (
           <>
-            {/* Toy name and back button */}
             <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
               <h2 className="mb-0">{toy.toy_name}</h2>
 
@@ -75,7 +74,6 @@ export default function ToyDetails() {
               </Link>
             </div>
 
-            {/* Exposure status */}
             <div
               className={`alert py-2 mb-2 ${
                 toy.is_affected
@@ -88,7 +86,6 @@ export default function ToyDetails() {
                 : "No known exposure to flagged suppliers."}
             </div>
 
-            {/* Compact toy information */}
             <div className="card p-3 mb-3">
               <div className="row g-2">
                 <div className="col-md-4">
@@ -112,7 +109,6 @@ export default function ToyDetails() {
               </div>
             </div>
 
-            {/* Consolidated parts and suppliers table */}
             <h4 className="mb-2">
               Parts and Suppliers ({toy.parts.length})
             </h4>

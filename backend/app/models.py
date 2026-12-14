@@ -75,7 +75,7 @@ class Toy(Base):
     __table_args__ = (CheckConstraint("retail_price_usd >= 0"), CheckConstraint("units_per_year >= 0"),)
 
 
-# PartSource Model--------------------
+# BillOfMaterials Model--------------------
 class BillOfMaterials(Base):
     __tablename__ = "bill_of_materials"
 

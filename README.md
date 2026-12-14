@@ -1,56 +1,25 @@
 # FairToy
 
-FairToy helps Finishers identify child labour exposure across their
-product lines by tracing toys through parts, factories and suppliers.
+A small app for Finishers to flag a supplier for child labour and see which toys are affected.
+The backend is FastAPI with SQLite, the frontend is React.
 
-## Tech Stack
+## How to run
 
-- Backend: Python, FastAPI, SQLAlchemy, SQLite
-- Frontend: React, TypeScript, Bootstrap
-- Authentication: JWT with HttpOnly cookies
-- Testing: Pytest
+You need Python 3.11+ and Node.js 22.12+.
 
-## Getting Started
-
-Prerequisites: Python 3.11+ and Node.js 22.12+.
-
-### Backend
-
-From the project root:
+Backend:
 
 ```bash
 cd backend
 python -m venv .venv
-```
-
-Activate the virtual environment.
-
-Windows (PowerShell):
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies, initialize the database and import the CSV data:
-
-```bash
+.\.venv\Scripts\Activate.ps1     # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python -m scripts.init_db
 python -m scripts.import_csv
 uvicorn app.main:app --reload
 ```
 
-API documentation: http://localhost:8000/docs
-
-### Frontend
-
-Open a separate terminal from the project root:
+Frontend, in a second terminal:
 
 ```bash
 cd frontend
@@ -58,58 +27,38 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173
+Then open http://localhost:5173.
 
-## Demo Accounts
+Tests (from `backend`): `python -m pytest`
 
-| Username | Password | Finisher |
-|---|---|---|
-| fin-001-user1 | FairToy123! | FIN-001 |
-| fin-001-user2 | FairToy123! | FIN-001 |
-| fin-002-user1 | FairToy123! | FIN-002 |
-| fin-002-user2 | FairToy123! | FIN-002 |
+## Logins
 
-Ten users are seeded across eight Finishers.
+The password for every user is `FairToy123!`.
 
-## Features
+FIN-001 and FIN-002 have two users each (`fin-001-user1`, `fin-001-user2`, and so on).
+The other Finishers have one (`fin-003-user1` to `fin-008-user1`).
 
-- View toys and their parts, factories and suppliers.
-- Flag and unflag suppliers for child labour.
-- Filter affected toys and trace their exposure.
-- View dashboard summary counts.
-- Access data belonging only to the authenticated Finisher.
+## Things I assumed
 
-## Data Assumptions
+- Some parts come from more than one factory, and the data does not say which one was used for a toy.
+  So if any source of a part is flagged, the toy counts as affected.
+- Five toy IDs are used by two Finishers each, and the bill of materials has no Finisher ID.
+  I gave both toys the same parts list. With a real customer I would check this first.
+- A flag belongs to the Finisher, not to one user. Other Finishers do not see it.
 
-- A part can be manufactured by multiple suppliers.
-- A toy is considered affected if any known supply path leads
-  to a flagged supplier. The source data does not identify which
-  supplier was actually used for a particular toy.
-- Toy IDs can be shared across Finishers. Since the bill of materials
-  does not contain a Finisher ID, shared toy IDs are assumed to have
-  the same parts list.
-- Supplier flags are Finisher-specific and shared between users
-  belonging to the same Finisher.
-- Exposure is calculated from current supplier flags rather than
-  stored separately.
+## What I would do next
 
-## Running Tests
+- Show the affected toys directly from a flagged supplier.
+- Keep a history of who flagged a supplier, when and why.
+- Send the user back to login when the session expires.
+- Load the JWT secret from the environment. Right now a backend restart logs everyone out.
 
-From the backend directory:
+## Screenshots
 
-```bash
-python -m pytest -v
-```
+![Login](screenshots/login.png)
 
-The tests cover authentication, Finisher data isolation,
-affected-toy calculation and supplier flag isolation.
+![Dashboard](screenshots/Dashboard.png)
 
-Tests use a separate in-memory SQLite database.
+![Suppliers](screenshots/suppliers.png)
 
-## Future Improvements
-
-- Show affected toys directly from a flagged supplier.
-- Maintain a history of supplier flagging decisions.
-- Improve session expiry handling and dialog accessibility.
-- Configure a persistent JWT secret for production. Currently,
-  restarting the backend invalidates existing sessions.
+![Toy details](screenshots/toy-details.png)
