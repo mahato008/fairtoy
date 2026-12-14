@@ -1,0 +1,20 @@
+body {
+  margin: 0;
+  background-color: #f8f9fa;
+  overflow: hidden;
+}
+.scrollable-table {
+  max-height: 45vh;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+.scrollable-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.main-content {
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}

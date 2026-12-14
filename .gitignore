@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Database
+fairtoy.db
+
+# Environment
+.env
+
+# Frontend
+node_modules/
+dist/
