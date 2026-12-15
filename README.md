@@ -5,7 +5,7 @@ The backend is FastAPI with SQLite, the frontend is React.
 
 ## How to run
 
-You need Python 3.11+ and Node.js 22.12+.
+Tested with Python 3.14.7. Node.js 22.12+ is required.
 
 Backend:
 
@@ -46,12 +46,23 @@ The other Finishers have one (`fin-003-user1` to `fin-008-user1`).
   I gave both toys the same parts list. With a real customer I would check this first.
 - A flag belongs to the Finisher, not to one user. Other Finishers do not see it.
 
-## What I would do next
+## Known Limitations
 
-- Show the affected toys directly from a flagged supplier.
-- Keep a history of who flagged a supplier, when and why.
-- Send the user back to login when the session expires.
-- Load the JWT secret from the environment. Right now a backend restart logs everyone out.
+- Toy and supplier lists are not paginated. Dashboard counts are calculated from the full API responses.
+- The JWT secret is generated at startup, so existing sessions become invalid when the backend restarts.
+- Authentication is configured for local HTTP usage, and seeded users share a demo password.
+- The CSV importer adds and updates records but does not remove records deleted from the source files.
+
+## Future Improvements
+
+With more time, I would:
+
+- Allow users to view affected toys and parts directly from a flagged supplier.
+- Add a dedicated dashboard summary endpoint and pagination.
+- Improve session expiry handling and production authentication configuration.
+- Maintain supplier flag history, including who flagged a supplier, when and why.
+- Introduce recall and order-halt tracking.
+- Extend automated test coverage and improve keyboard accessibility.
 
 ## Screenshots
 
