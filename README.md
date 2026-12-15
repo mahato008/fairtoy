@@ -49,7 +49,8 @@ The other Finishers have one (`fin-003-user1` to `fin-008-user1`).
 ## Known Limitations
 
 - Toy and supplier lists are not paginated. Dashboard counts are calculated from the full API responses.
-- The JWT secret is generated at startup, so existing sessions become invalid when the backend restarts.
+- Authentication uses JWT tokens stored in HttpOnly cookies. A token is issued on successful login and 
+  expires after 60 minutes. The signing secret is generated at backend startup, so restarting the backend invalidates existing sessions.
 - Authentication is configured for local HTTP usage, and seeded users share a demo password.
 - The CSV importer adds and updates records but does not remove records deleted from the source files.
 
