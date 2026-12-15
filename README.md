@@ -35,8 +35,16 @@ Tests (from `backend`): `python -m pytest`
 
 The password for every user is `FairToy123!`.
 
-FIN-001 and FIN-002 have two users each (`fin-001-user1`, `fin-001-user2`, and so on).
-The other Finishers have one (`fin-003-user1` to `fin-008-user1`).
+The available users are:
+
+- FIN-001: `fin-001-user1`, `fin-001-user2`
+- FIN-002: `fin-002-user1`, `fin-002-user2`
+- FIN-003: `fin-003-user1`
+- FIN-004: `fin-004-user1`
+- FIN-005: `fin-005-user1`
+- FIN-006: `fin-006-user1`
+- FIN-007: `fin-007-user1`
+- FIN-008: `fin-008-user1`
 
 ## Things I assumed
 
